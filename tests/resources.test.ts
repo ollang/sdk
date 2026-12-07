@@ -189,6 +189,14 @@ describe('order creation', () => {
     });
   });
 
+  it.each([true, false])('sends an explicit LipSync selection of %s', async (enabled) => {
+    const { ollang, calls } = makeClient(created);
+
+    await ollang.orders.createAll({ ...params, isLipsyncNewEnabled: enabled });
+
+    expect(calls[0].data).toEqual({ ...params, isLipsyncNewEnabled: enabled });
+  });
+
   it('create still returns one order of the requested type', async () => {
     const { ollang, calls } = makeClient(created);
 

@@ -23,6 +23,7 @@ class Orders:
         callback_url: Optional[str] = None,
         auto_qc: Optional[bool] = None,
         selected_memories: Optional[List[str]] = None,
+        is_lipsync_new_enabled: Optional[bool] = None,
         **extra: Any,
     ) -> List[Dict[str, Any]]:
         """Create one or more orders.
@@ -35,6 +36,8 @@ class Orders:
         ``selected_memories`` takes translation memory IDs from
         ``client.memories.list()``. ``callback_url`` receives a webhook when the
         order finishes, and ``auto_qc`` runs QC automatically on completion.
+        Set ``is_lipsync_new_enabled=True`` to request LipSync for AI dubbing
+        of video. Videos over 10 minutes require this explicit opt-in.
 
         Returns the raw API response: a list of ``{"orderId": ..., "orderType": ...}``
         entries (some order types create more than one order).
@@ -60,6 +63,8 @@ class Orders:
             body["autoQc"] = auto_qc
         if selected_memories is not None:
             body["selectedMemories"] = selected_memories
+        if is_lipsync_new_enabled is not None:
+            body["isLipsyncNewEnabled"] = is_lipsync_new_enabled
         body.update(extra)
 
         return self._client.post("/integration/orders/create", json=body)

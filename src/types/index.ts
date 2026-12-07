@@ -41,6 +41,8 @@ export interface CreateOrderParams {
   orderType: OrderType;
   orderSubType?: OrderSubType;
   dubbingStyle?: DubbingStyle;
+  /** Enables LipSync for AI dubbing of video. Required for videos over 10 minutes. */
+  isLipsyncNewEnabled?: boolean;
   level: number;
   projectId?: string;
   sourceLanguage?: string;

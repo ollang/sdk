@@ -27,6 +27,8 @@ public class Orders {
    * {@code other}, {@code revision}), {@code level}, {@code projectId},
    * {@code targetLanguageConfigs} ({@code [{"language": "fr", "isRush": false}]}), and optional
    * fields such as {@code sourceLanguage}, {@code orderSubType} or {@code dubbingStyle}.
+   * For AI dubbing of video, set {@code isLipsyncNewEnabled} to {@code true} to request LipSync.
+   * Videos over 10 minutes require this explicit opt-in.
    *
    * @return the raw API response: an array of {@code {"orderId": ..., "orderType": ...}} entries
    *     (some order types create more than one order)

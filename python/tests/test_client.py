@@ -90,6 +90,19 @@ class ClientTests(unittest.TestCase):
         )
         self.assertEqual(result, [{"orderId": "o1"}])
 
+    def test_orders_create_forwards_explicit_lipsync(self):
+        self.session.next_response = FakeResponse(200, [{"orderId": "o1"}])
+        for enabled in (True, False):
+            with self.subTest(enabled=enabled):
+                self.ollang.orders.create(
+                    order_type="aiDubbing",
+                    level=0,
+                    project_id="p1",
+                    target_language_configs=[{"language": "fr", "isRush": False}],
+                    is_lipsync_new_enabled=enabled,
+                )
+                self.assertIs(self.session.calls[-1]["json"]["isLipsyncNewEnabled"], enabled)
+
     def test_orders_rerun_body(self):
         self.ollang.orders.rerun("o1")
         self.assertIsNone(self.session.calls[0]["json"])

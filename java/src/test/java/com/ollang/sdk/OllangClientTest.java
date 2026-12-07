@@ -113,8 +113,9 @@ class OllangClientTest {
     nextBody = "[{\"orderId\":\"o1\"}]";
 
     JsonObject params = new JsonObject();
-    params.addProperty("orderType", "cc");
+    params.addProperty("orderType", "aiDubbing");
     params.addProperty("level", 1);
+    params.addProperty("isLipsyncNewEnabled", true);
     JsonObject result = ollang.orders().create(params).getAsJsonArray().get(0).getAsJsonObject();
     assertEquals("o1", result.get("orderId").getAsString());
 
